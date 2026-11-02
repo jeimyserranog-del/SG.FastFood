@@ -1,9 +1,10 @@
 /* ================= CONFIGURACIÓN ================= */
-const WHATSAPP_NUMBER = "573227789324";
+const WHATSAPP_NUMBER = "573112143342";
 const DATOS_TRANSFERENCIA = { banco: "PENDIENTE", titular: "PENDIENTE", numero: "3112143342", llave: "@jeimy5551" };
 const PRODUCTOS = {
   sencilla: { nombre: "Hamburguesa Sencilla", precio: 12000 },
-  doble: { nombre: "Hamburguesa Doble Carne", precio: 16000 }
+  doble: { nombre: "Hamburguesa Doble Carne", precio: 16000 },
+  especial: { nombre: "Hamburguesa Qrrambera", precio: 18000 }
 };
 const PRECIO_COMBO = 6000;
 // Pon en false si quieres probar el envío fuera de horario
