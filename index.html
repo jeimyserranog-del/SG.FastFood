@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¡Compra tu hamburguesa! | Pedidos jueves, viernes y sábados</title>
+<title>¡Compra tu hamburguesa! | Pedidos todos los días</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="Styles.css">
@@ -13,7 +13,7 @@
 <header class="header">
   <div class="brand">
     <strong>🍔 ¡COMPRA TU HAMBURGUESA!</strong>
-    <small>LUNES • MARTES • JUEVES · 1:00 PM - 10:00 PM</small>
+    <small>LUNES • MARTES • MIÉRCOLES • JUEVES · 1:00 PM - 10:00 PM</small>
     <small>VIERNES • SÁBADOS • DOMINGOS · 3:00 PM - 11:00 PM</small>
   </div>
   <button class="btn-cart" id="abrirCarrito" aria-label="Abrir carrito">🛒 Carrito (<span id="contadorCarrito">0</span>)</button>
@@ -31,7 +31,7 @@
 <section class="estado-wrap">
   <div id="estado" class="estado">
     <b id="estadoTitulo"></b>
-    <span>Pedidos disponibles toda la semana</span>
+    <span>Pedidos: lunes a jueves de 1:00 PM a 10:00 PM · viernes, sábados y domingos de 3:00 PM a 11:00 PM.</span>
   </div>
 </section>
 
@@ -80,6 +80,19 @@
         </div>
         <label class="combo"><input type="checkbox" class="chk">
           <span><b>Agregar combo</b><small>🍟 Papas + 🥤 gaseosa</small></span><em>+$6.000</em></label>
+        <button class="btn btn-red" data-a="agregar">AGREGAR AL CARRITO</button>
+      </div>
+    </article>
+
+    <article class="card" data-id="salchiquillera">
+      <img src="assets/salchiquillera.jpg" alt="Salchiquillera" loading="lazy">
+      <div class="card-body">
+        <h3>🌭 SALCHIQUILLERA</h3>
+        <p class="precio">$15.000</p>
+        <p class="desc">Descripción de la salchiquillera (cámbiala por los ingredientes reales).</p>
+        <div class="fila"><span>Cantidad:</span>
+          <div class="qty"><button data-a="menos" aria-label="Menos">−</button><b class="q">1</b><button data-a="mas" aria-label="Más">+</button></div>
+        </div>
         <button class="btn btn-red" data-a="agregar">AGREGAR AL CARRITO</button>
       </div>
     </article>

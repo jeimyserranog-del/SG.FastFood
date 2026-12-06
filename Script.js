@@ -4,7 +4,8 @@ const DATOS_TRANSFERENCIA = { banco: "PENDIENTE", titular: "PENDIENTE", numero: 
 const PRODUCTOS = {
   sencilla: { nombre: "Hamburguesa Sencilla", precio: 12000 },
   doble: { nombre: "Hamburguesa Doble Carne", precio: 16000 },
-  especial: { nombre: "Hamburguesa Qrrambera", precio: 18000 }
+  especial: { nombre: "Hamburguesa Qrrambera", precio: 18000 },
+  salchiquillera: { nombre: "Salchiquillera", precio: 15000 }
 };
 const PRECIO_COMBO = 6000;
 // Pon en false si quieres probar el envío fuera de horario
@@ -21,13 +22,13 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const HORARIOS = {
   Mon: [13, 22], // Lunes     1:00 PM - 10:00 PM
   Tue: [13, 22], // Martes    1:00 PM - 10:00 PM
+  Wed: [13, 22], // Miércoles 1:00 PM - 10:00 PM
   Thu: [13, 22], // Jueves    1:00 PM - 10:00 PM
   Fri: [15, 23], // Viernes   3:00 PM - 11:00 PM
   Sat: [15, 23], // Sábado    3:00 PM - 11:00 PM
   Sun: [15, 23]  // Domingo   3:00 PM - 11:00 PM
-  // Wed (miércoles) no está: cerrado
 };
-const TEXTO_HORARIO = "Lun, mar y jue 1:00 PM - 10:00 PM · Vie, sáb y dom 3:00 PM - 11:00 PM";
+const TEXTO_HORARIO = "Lun a jue 1:00 PM - 10:00 PM · Vie, sáb y dom 3:00 PM - 11:00 PM";
 
 function estaAbierto() {
   const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short", hour: "numeric", hour12: false }).formatToParts(new Date());
@@ -96,13 +97,15 @@ $("#btnVaciar").addEventListener("click", () => { carrito = []; guardar(); rende
 
 /* ================= TARJETAS DEL MENÚ ================= */
 function actualizarTarjeta(card) {
-  const q = +$(".q", card).textContent, combo = $(".chk", card).checked;
+  const chk = $(".chk", card); // puede no existir (productos sin combo)
+  const q = +$(".q", card).textContent, combo = chk ? chk.checked : false;
   const t = q * (PRODUCTOS[card.dataset.id].precio + (combo ? PRECIO_COMBO : 0));
   $('[data-a="agregar"]', card).textContent = `AGREGAR AL CARRITO · ${pesos(t)}`;
 }
 $$(".card").forEach(card => {
+  const chk = $(".chk", card);
   actualizarTarjeta(card);
-  $(".chk", card).addEventListener("change", () => actualizarTarjeta(card));
+  if (chk) chk.addEventListener("change", () => actualizarTarjeta(card));
   card.addEventListener("click", e => {
     const a = e.target.dataset.a; if (!a) return;
     const q = $(".q", card); let n = +q.textContent;
@@ -110,8 +113,8 @@ $$(".card").forEach(card => {
     if (a === "menos") n = Math.max(n - 1, 1);
     q.textContent = n;
     if (a === "agregar") {
-      agregar(card.dataset.id, n, $(".chk", card).checked);
-      q.textContent = 1; $(".chk", card).checked = false;
+      agregar(card.dataset.id, n, chk ? chk.checked : false);
+      q.textContent = 1; if (chk) chk.checked = false;
     }
     actualizarTarjeta(card);
   });
