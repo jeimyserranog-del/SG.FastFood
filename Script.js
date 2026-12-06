@@ -17,11 +17,24 @@ const pesos = n => "$" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/
 const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 /* ================= HORARIO (hora de Colombia) ================= */
+// [hora de apertura, hora de cierre] en formato 24 h
+const HORARIOS = {
+  Mon: [13, 22], // Lunes     1:00 PM - 10:00 PM
+  Tue: [13, 22], // Martes    1:00 PM - 10:00 PM
+  Thu: [13, 22], // Jueves    1:00 PM - 10:00 PM
+  Fri: [15, 23], // Viernes   3:00 PM - 11:00 PM
+  Sat: [15, 23], // Sábado    3:00 PM - 11:00 PM
+  Sun: [15, 23]  // Domingo   3:00 PM - 11:00 PM
+  // Wed (miércoles) no está: cerrado
+};
+const TEXTO_HORARIO = "Lun, mar y jue 1:00 PM - 10:00 PM · Vie, sáb y dom 3:00 PM - 11:00 PM";
+
 function estaAbierto() {
   const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short", hour: "numeric", hour12: false }).formatToParts(new Date());
   const dia = p.find(x => x.type === "weekday").value;
   const hora = parseInt(p.find(x => x.type === "hour").value, 10) % 24;
-  return ["Thu", "Fri", "Sat"].includes(dia) && hora >= 15 && hora < 22;
+  const h = HORARIOS[dia];
+  return !!h && hora >= h[0] && hora < h[1];
 }
 function pintarEstado() {
   const ab = estaAbierto(), e = $("#estado");
@@ -180,7 +193,7 @@ $("#btnWhatsApp").addEventListener("click", () => {
   const err = validar();
   if (err) { irA("vDatos"); $("#error").textContent = err; return; }
   if (BLOQUEAR_FUERA_DE_HORARIO && !estaAbierto()) {
-    return toast("Ahora no tomamos pedidos. Jueves a sábado, 3:00 PM a 10:00 PM.");
+    return toast("Ahora no tomamos pedidos. " + TEXTO_HORARIO + ".");
   }
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(construirMensaje())}`, "_blank");
 });
