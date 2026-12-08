@@ -5,7 +5,7 @@ const PRODUCTOS = {
   sencilla: { nombre: "Hamburguesa Sencilla", precio: 12000 },
   doble: { nombre: "Hamburguesa Doble Carne", precio: 16000 },
   especial: { nombre: "Hamburguesa Qrrambera", precio: 18000 },
-  salchiquillera: { nombre: "Salchiquillera", precio: 15000 }
+  salchiquillera: { nombre: "Salchiquillera", precio: 25000 }
 };
 const PRECIO_COMBO = 6000;
 // Pon en false si quieres probar el envío fuera de horario
