@@ -60,14 +60,14 @@ function agregar(id, qty, combo) {
   if (linea) linea.qty += qty; else carrito.push({ id, qty, combo });
   guardar(); renderCarrito();
   const b = $("#abrirCarrito"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
-  toast("¡Agregado al carrito! 🍔");
+  toast("¡Agregado a tu pedido! 🍔");
 }
 
 function renderCarrito() {
   $("#contadorCarrito").textContent = cantidadTotal();
   const cont = $("#listaCarrito");
   if (!carrito.length) {
-    cont.innerHTML = '<p class="vacio">Tu carrito está vacío 🍔</p>';
+    cont.innerHTML = '<p class="vacio">Aún no has pedido nada 🍔</p>';
   } else {
     cont.innerHTML = carrito.map((i, idx) => `
       <div class="item">
@@ -100,7 +100,7 @@ function actualizarTarjeta(card) {
   const chk = $(".chk", card); // puede no existir (productos sin combo)
   const q = +$(".q", card).textContent, combo = chk ? chk.checked : false;
   const t = q * (PRODUCTOS[card.dataset.id].precio + (combo ? PRECIO_COMBO : 0));
-  $('[data-a="agregar"]', card).textContent = `AGREGAR AL CARRITO · ${pesos(t)}`;
+  $('[data-a="agregar"]', card).textContent = `AGREGAR A MI PEDIDO · ${pesos(t)}`;
 }
 $$(".card").forEach(card => {
   const chk = $(".chk", card);
@@ -122,7 +122,7 @@ $$(".card").forEach(card => {
 
 /* ================= PANEL Y VISTAS ================= */
 const panel = $("#panel"), overlay = $("#overlay");
-const titulos = { vCarrito: "🛒 TU CARRITO", vDatos: "📝 TUS DATOS", vResumen: "✅ CONFIRMACIÓN" };
+const titulos = { vCarrito: "🍔 TU PEDIDO", vDatos: "📝 TUS DATOS", vResumen: "✅ CONFIRMACIÓN" };
 function irA(v) {
   ["vCarrito", "vDatos", "vResumen"].forEach(id => $("#" + id).hidden = id !== v);
   $("#panelTitulo").textContent = titulos[v]; panel.scrollTop = 0;
@@ -136,7 +136,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); })
 $$("[data-ir]").forEach(b => b.addEventListener("click", () => irA(b.dataset.ir)));
 
 $("#btnContinuar").addEventListener("click", () => {
-  if (!carrito.length) return toast("Agrega al menos una hamburguesa al carrito 🍔");
+  if (!carrito.length) return toast("Agrega al menos una hamburguesa a tu pedido 🍔");
   irA("vDatos");
 });
 
@@ -153,7 +153,7 @@ $$('input[name="pago"]').forEach(r => r.addEventListener("change", () => {
 }));
 
 function validar() {
-  if (!carrito.length) return "Agrega al menos una hamburguesa al carrito 🍔";
+  if (!carrito.length) return "Agrega al menos una hamburguesa a tu pedido 🍔";
   if (!$("#nombre").value.trim()) return "Por favor ingresa tu nombre.";
   if (!$("#telefono").value.trim()) return "Por favor ingresa tu número de teléfono.";
   if (!metodo()) return "Selecciona un método de pago.";
@@ -200,7 +200,6 @@ $("#btnWhatsApp").addEventListener("click", () => {
   }
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(construirMensaje())}`, "_blank");
 });
-$("#waFloat").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola 👋 Tengo una pregunta.")}`;
 
 /* ================= TOAST ================= */
 let tt;

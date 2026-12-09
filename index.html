@@ -16,7 +16,6 @@
     <small>LUNES • MARTES • MIÉRCOLES • JUEVES · 1:00 PM - 10:00 PM</small>
     <small>VIERNES • SÁBADOS • DOMINGOS · 3:00 PM - 11:00 PM</small>
   </div>
-  <button class="btn-cart" id="abrirCarrito" aria-label="Abrir carrito">🛒 Carrito (<span id="contadorCarrito">0</span>)</button>
 </header>
 
 <section class="hero">
@@ -50,7 +49,7 @@
         </div>
         <label class="combo"><input type="checkbox" class="chk">
           <span><b>Agregar combo</b><small>🍟 Papas + 🥤 gaseosa</small></span><em>+$6.000</em></label>
-        <button class="btn btn-red" data-a="agregar">AGREGAR AL CARRITO</button>
+        <button class="btn btn-red" data-a="agregar">AGREGAR A MI PEDIDO</button>
       </div>
     </article>
 
@@ -65,7 +64,7 @@
         </div>
         <label class="combo"><input type="checkbox" class="chk">
           <span><b>Agregar combo</b><small>🍟 Papas + 🥤 gaseosa</small></span><em>+$6.000</em></label>
-        <button class="btn btn-red" data-a="agregar">AGREGAR AL CARRITO</button>
+        <button class="btn btn-red" data-a="agregar">AGREGAR A MI PEDIDO</button>
       </div>
     </article>
 
@@ -80,20 +79,20 @@
         </div>
         <label class="combo"><input type="checkbox" class="chk">
           <span><b>Agregar combo</b><small>🍟 Papas + 🥤 gaseosa</small></span><em>+$6.000</em></label>
-        <button class="btn btn-red" data-a="agregar">AGREGAR AL CARRITO</button>
+        <button class="btn btn-red" data-a="agregar">AGREGAR A MI PEDIDO</button>
       </div>
     </article>
 
     <article class="card" data-id="salchiquillera">
       <img src="assets/salchiquillera.jpeg?v=281447e" alt="Salchiquillera" loading="lazy">
       <div class="card-body">
-        <h3>🌭 SALCHIQUILLERA</h3>
+        <h3>SALCHIQUILLERA</h3>
         <p class="precio">$25.000</p>
         <p class="desc">Papa francesa, carne de res, pechuga, salchicha americana, queso costeño, lechuga, papa chip, salsa de la casa</p>
         <div class="fila"><span>Cantidad:</span>
           <div class="qty"><button data-a="menos" aria-label="Menos">−</button><b class="q">1</b><button data-a="mas" aria-label="Más">+</button></div>
         </div>
-        <button class="btn btn-red" data-a="agregar">AGREGAR AL CARRITO</button>
+        <button class="btn btn-red" data-a="agregar">AGREGAR A MI PEDIDO</button>
       </div>
     </article>
 
@@ -104,15 +103,15 @@
 
 <!-- Panel del carrito -->
 <div class="overlay" id="overlay"></div>
-<aside class="panel" id="panel" aria-label="Carrito">
-  <div class="panel-head"><h2 id="panelTitulo">🛒 TU CARRITO</h2><button id="cerrarCarrito" aria-label="Cerrar">✕</button></div>
+<aside class="panel" id="panel" aria-label="Tu pedido">
+  <div class="panel-head"><h2 id="panelTitulo">🍔 TU PEDIDO</h2><button id="cerrarCarrito" aria-label="Cerrar">✕</button></div>
 
   <!-- Vista 1: carrito -->
   <section id="vCarrito" class="vista">
     <div id="listaCarrito"></div>
     <div class="total-row"><span>TOTAL</span><b id="totalCarrito">$0</b></div>
     <button class="btn btn-gold" id="btnContinuar">CONTINUAR CON EL PEDIDO</button>
-    <button class="btn-link" id="btnVaciar">VACIAR CARRITO</button>
+    <button class="btn-link" id="btnVaciar">VACIAR PEDIDO</button>
   </section>
 
   <!-- Vista 2: datos -->
@@ -130,7 +129,7 @@
     <div id="infoPago" class="info-pago"></div>
     <p id="error" class="error" role="alert"></p>
     <button class="btn btn-gold" id="btnRevisar">REVISAR PEDIDO</button>
-    <button class="btn-link" data-ir="vCarrito">← Volver al carrito</button>
+    <button class="btn-link" data-ir="vCarrito">← Volver a mi pedido</button>
   </section>
 
   <!-- Vista 3: resumen -->
@@ -142,11 +141,9 @@
   </section>
 </aside>
 
-<div id="toast" class="toast" role="status"></div>
+<button class="btn-cart" id="abrirCarrito" aria-label="Pide aquí">🍔 Pide aquí (<span id="contadorCarrito">0</span>)</button>
 
-<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-  <span>💬</span><small>¿Tienes alguna pregunta? Escríbenos</small>
-</a>
+<div id="toast" class="toast" role="status"></div>
 
 <script src="Script.js"></script>
 </body>
